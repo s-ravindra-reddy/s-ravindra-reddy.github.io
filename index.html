@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =============================================
+    HEAD SECTION
+    This is where we put meta info (not visible on page),
+    link our fonts, and write our CSS styles.
+  ============================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ram | Java Developer</title>
+
+  <!-- Google Fonts: JetBrains Mono for code feel, Syne for headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =============================================
+      CSS VARIABLES
+      Define colors once here, use everywhere.
+      To change your theme, just edit these values!
+    ============================================= */
+    :root {
+      --bg:        #080d1a;       /* page background */
+      --surface:   #0f1729;       /* card backgrounds */
+      --surface2:  #162035;       /* hover states */
+      --border:    #1e2d4d;       /* subtle borders */
+      --accent:    #00d9ff;       /* cyan – your brand color */
+      --accent2:   #7c3aed;       /* purple – secondary accent */
+      --text:      #e2e8f0;       /* main text */
+      --muted:     #64748b;       /* secondary/gray text */
+      --green:     #00ff9d;       /* used for "available" dot */
+    }
+
+    /* =============================================
+      RESET & BASE
+      Remove default browser spacing, set defaults.
+    ============================================= */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }   /* enables smooth scrolling when clicking nav links */
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+      REUSABLE UTILITY CLASSES
+    ============================================= */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    .section { padding: 100px 0; }
+
+    /* Section heading style */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 5vw, 42px);   /* clamp = responsive font size */
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 500px;
+      margin-bottom: 60px;
+    }
+
+    /* Glowing divider line */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      margin: 20px 0 40px;
+    }
+
+    /* =============================================
+      NOISE TEXTURE OVERLAY
+      Adds a subtle grain to make it feel premium.
+    ============================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* =============================================
+      NAVIGATION BAR
+    ============================================= */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      padding: 20px 0;
+      background: rgba(8, 13, 26, 0.85);
+      backdrop-filter: blur(12px);             /* frosted glass effect */
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Logo: your initials in a box */
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--text); }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    /* Underline animation on hover */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hamburger menu (mobile) */
+    .nav-toggle { display: none; cursor: pointer; color: var(--text); font-size: 20px; }
+
+    /* =============================================
+      HERO SECTION
+    ============================================= */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    /* Background grid lines */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,217,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,217,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* Glowing orb behind hero text */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,217,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    /* "Available for opportunities" badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(0,255,157,0.08);
+      border: 1px solid rgba(0,255,157,0.2);
+      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--green);
+      margin-bottom: 28px;
+    }
+
+    /* Blinking green dot */
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    /* Big hero name */
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(40px, 8vw, 80px);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    /* Gradient text on name */
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Typing animation wrapper */
+    .hero-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: var(--muted);
+      margin-bottom: 24px;
+      min-height: 35px;
+    }
+
+    /* The cursor that blinks after typed text */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: cursor-blink 0.8s step-end infinite;
+    }
+    @keyframes cursor-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    /* CTA Buttons */
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn-primary:hover {
+      background: #00b8d9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,217,255,0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scroll-down 2s ease-in-out infinite;
+    }
+    @keyframes scroll-down { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.5); opacity: 0.4; } }
+
+    /* =============================================
+      ABOUT SECTION
+    ============================================= */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    /* Photo placeholder (replace with your actual photo) */
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 380px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 120px;
+      color: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative corner accent */
+    .about-photo::before {
+      content: '';
+      position: absolute;
+      top: -2px; right: -2px;
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      clip-path: polygon(100% 0, 100% 100%, 0 0);
+      border-radius: 0 16px 0 0;
+    }
+
+    /* Floating stat card */
+    .stat-card {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .stat-card .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-card .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    /* Info grid: college, location etc. */
+    .about-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .info-item i { color: var(--accent); width: 16px; }
+
+    /* =============================================
+      SKILLS SECTION
+    ============================================= */
+    #skills { background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-category {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .skill-category:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .skill-cat-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-cat-title i { color: var(--accent); }
+
+    .skill-item { margin-bottom: 16px; }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .skill-top span:first-child { color: var(--text); }
+    .skill-top span:last-child { color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+
+    /* Progress bar container */
+    .skill-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    /* Actual fill bar — width set by JS */
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 3px;
+      width: 0;                             /* starts at 0, animated by JS */
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =============================================
+      PROJECTS SECTION
+    ============================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 50px rgba(0,217,255,0.08);
+    }
+
+    /* Colored top banner on card */
+    .project-banner {
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .project-body { padding: 28px; flex: 1; }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      padding: 3px 12px;
+      background: rgba(0,217,255,0.08);
+      border: 1px solid rgba(0,217,255,0.15);
+      color: var(--accent);
+      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      padding: 0 28px 28px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: var(--accent); }
+
+    /* =============================================
+      RESUME SECTION
+    ============================================= */
+    #resume { background: var(--surface); text-align: center; }
+
+    .resume-box {
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 60px 40px;
+      max-width: 600px;
+      margin: 0 auto;
+      transition: border-color 0.3s;
+    }
+
+    .resume-box:hover { border-color: var(--accent); }
+
+    .resume-icon {
+      font-size: 56px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .resume-box h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .resume-box p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    /* =============================================
+      CONTACT SECTION
+    ============================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-info h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .contact-info p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 32px; }
+
+    .contact-links { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .contact-link i {
+      width: 36px; height: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover { color: var(--accent); }
+    .contact-link:hover i { background: var(--accent); color: #000; border-color: var(--accent); }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-group label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+
+    /* =============================================
+      FOOTER
+    ============================================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    footer span { color: var(--accent); }
+
+    /* Social links in footer */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .social-link {
+      width: 40px; height: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover { background: var(--accent); color: #000; border-color: var(--accent); transform: translateY(-2px); }
+
+    /* =============================================
+      SCROLL REVEAL ANIMATION
+      Elements start invisible and slide up when scrolled to.
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered delay for children */
+    .reveal:nth-child(1) { transition-delay: 0.1s; }
+    .reveal:nth-child(2) { transition-delay: 0.2s; }
+    .reveal:nth-child(3) { transition-delay: 0.3s; }
+
+    /* =============================================
+      MOBILE RESPONSIVE
+      When screen is small (phone), change layout.
+    ============================================= */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; gap: 20px; position: absolute; top: 70px; left: 0; right: 0; background: var(--bg); padding: 30px; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+
+      #about .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .about-info { grid-template-columns: 1fr; }
+      .stat-card { right: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+    NAVIGATION
+    Fixed bar at top. Contains logo + links.
+  ============================================= -->
+  <nav id="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-logo">&lt;<span>Ram</span>/&gt;</a>
+
+      <button class="nav-toggle" onclick="toggleMenu()" aria-label="menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =============================================
+    HERO SECTION
+    First thing visitors see. Makes the big impression.
+  ============================================= -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <!-- Badge showing you're open to work -->
+        <div class="hero-badge">
+          <div class="badge-dot"></div>
+          Available for Internships & Jobs
+        </div>
+
+        <!-- 
+          EDIT THIS: Replace "Ram" with your full name.
+          The .highlight class adds the gradient effect.
+        -->
+        <h1 class="hero-name">
+          Hi, I'm <span class="highlight">Ram</span><br/>
+          I Build <span class="highlight">Cool Stuff</span>
+        </h1>
+
+        <!-- Role text — JavaScript types these out automatically -->
+        <div class="hero-role">
+          <span id="typed-text"></span>
+          <span class="cursor"></span>
+        </div>
+
+        <!--
+          EDIT THIS: Write 2-3 sentences about yourself.
+        -->
+        <p class="hero-desc">
+          A passionate Computer Science student from India, specializing in Java
+          backend development and Data Structures & Algorithms. I turn ideas into
+          real, working software — and I'm just getting started.
+        </p>
+
+        <!-- Call to action buttons -->
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fas fa-rocket"></i> View My Work
+          </a>
+          <!--
+            EDIT THIS: Replace # with the actual path to your resume PDF.
+            Example: href="resume.pdf"
+          -->
+          <a href="resume.pdf" download class="btn btn-secondary">
+            <i class="fas fa-download"></i> Download Resume
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator at bottom -->
+    <div class="scroll-hint">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- =============================================
+    ABOUT SECTION
+    Who you are, your photo, your background.
+  ============================================= -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Left: Photo -->
+        <div class="about-image-wrap reveal">
+          <div class="about-photo">
+            <!--
+              EDIT THIS: Replace the icon with your actual photo.
+              Use: <img src="your-photo.jpg" alt="Ram" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+            -->
+            <i class="fas fa-user"></i>
+          </div>
+
+          <!-- Floating stat card -->
+          <div class="stat-card">
+            <div class="stat-num">2nd Year</div>
+            <div class="stat-label">B.Tech CSE Student</div>
+          </div>
+        </div>
+
+        <!-- Right: Text -->
+        <div class="about-text reveal">
+          <p class="section-label">// about me</p>
+          <h2 class="section-title">Who Am I?</h2>
+          <div class="divider"></div>
+
+          <!--
+            EDIT THIS: Write your own story here.
+            Keep it honest and personal — recruiters can tell.
+          -->
+          <p>
+            I'm Ram, a second-year B.Tech Computer Science student with a deep
+            passion for building software that solves real problems. I chose CSE
+            not just for the career prospects, but because I genuinely love the
+            craft of programming.
+          </p>
+          <p>
+            My primary language is <strong style="color:var(--accent)">Java</strong>,
+            and I'm on a focused path towards backend development with Spring Boot.
+            Outside of code, I enjoy building browser games and exploring new tech
+            stacks that push my limits.
+          </p>
+          <p>
+            My goal? Land a ₹10 LPA+ role and keep growing. I believe consistent,
+            focused effort beats talent every single time.
+          </p>
+
+          <!-- Quick info items -->
+          <div class="about-info">
+            <div class="info-item"><i class="fas fa-graduation-cap"></i> B.Tech CSE, 2nd Year</div>
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i> Guntur, Andhra Pradesh</div>
+            <div class="info-item"><i class="fas fa-code"></i> Java · DSA · Web Dev</div>
+            <div class="info-item"><i class="fas fa-language"></i> Telugu · English · Hindi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+    SKILLS SECTION
+    Show your technical skill level with progress bars.
+  ============================================= -->
+  <section id="skills" class="section">
+    <div class="container">
+      <p class="section-label">// my skills</p>
+      <h2 class="section-title">What I Know</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Technologies I've worked with and am actively improving every day.</p>
+
+      <div class="skills-grid">
+
+        <!-- Category 1: Programming Languages -->
+        <div class="skill-category reveal">
+          <div class="skill-cat-title"><i class="fas fa-terminal"></i> Languages</div>
+
+          <!-- Each skill-item has a name, percentage, and a fill bar -->
+          <div class="skill-item">
+            <div class="skill-top"><span>Java</span><span data-pct="75">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>HTML & CSS</span><span data-pct="70">70%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>JavaScript</span><span data-pct="50">50%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="50"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>C / C++</span><span data-pct="55">55%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="55"></div></div>
+          </div>
+        </div>
+
+        <!-- Category 2: CS Concepts -->
+        <div class="skill-category reveal">
+          <div class="skill-cat-title"><i class="fas fa-brain"></i> CS Fundamentals</div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Data Structures</span><span data-pct="65">65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Algorithms (DSA)</span><span data-pct="60">60%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>OOP Concepts</span><span data-pct="75">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Computer Architecture</span><span data-pct="60">60%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
+          </div>
+        </div>
+
+        <!-- Category 3: Tools & Others -->
+        <div class="skill-category reveal">
+          <div class="skill-cat-title"><i class="fas fa-tools"></i> Tools & Platforms</div>
+          <div class="skill-item">
+            <div class="skill-top"><span>Git & GitHub</span><span data-pct="65">65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>VS Code</span><span data-pct="80">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>IntelliJ IDEA</span><span data-pct="60">60%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span>LeetCode Practice</span><span data-pct="35">35%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="35"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+    PROJECTS SECTION
+    Showcase your best work. Minimum 2, ideal 3-4.
+  ============================================= -->
+  <section id="projects" class="section">
+    <div class="container">
+      <p class="section-label">// my work</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Things I've built that I'm proud of. More on GitHub.</p>
+
+      <div class="projects-grid">
+
+        <!-- Project Card 1 -->
+        <div class="project-card reveal">
+          <div class="project-banner"></div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Three.js</span>
+            </div>
+            <!--
+              EDIT THIS: Add your real project name, description.
+            -->
+            <h3 class="project-title">3D Browser Racing Game</h3>
+            <p class="project-desc">
+              A GTA-inspired open-world browser game built with Three.js. Features
+              a 3D city environment, vehicle physics, and real-time gameplay
+              — all running inside a browser tab.
+            </p>
+          </div>
+          <div class="project-links">
+            <!--
+              EDIT THIS: Replace # with your actual GitHub repo link.
+            -->
+            <a href="#" class="project-link"><i class="fab fa-github"></i> Source Code</a>
+            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="project-card reveal">
+          <div class="project-banner" style="background: linear-gradient(90deg, #7c3aed, #db2777);"></div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag" style="color:#a855f7; border-color:rgba(168,85,247,0.3); background:rgba(168,85,247,0.08)">React</span>
+              <span class="tag" style="color:#a855f7; border-color:rgba(168,85,247,0.3); background:rgba(168,85,247,0.08)">JSX</span>
+              <span class="tag" style="color:#a855f7; border-color:rgba(168,85,247,0.3); background:rgba(168,85,247,0.08)">Career</span>
+            </div>
+            <h3 class="project-title">Student Career Guidance App</h3>
+            <p class="project-desc">
+              A React-based web application that provides CSE students with career
+              roadmaps, backend tech deep-dives, weekly plans, and myth-busting
+              content — all in a dark-themed interactive UI.
+            </p>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link"><i class="fab fa-github"></i> Source Code</a>
+            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+
+        <!-- Project Card 3: Placeholder — build your next project -->
+        <div class="project-card reveal">
+          <div class="project-banner" style="background: linear-gradient(90deg, #059669, #0891b2);"></div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag" style="color:#10b981; border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.08)">Java</span>
+              <span class="tag" style="color:#10b981; border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.08)">Spring Boot</span>
+              <span class="tag" style="color:#10b981; border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.08)">REST API</span>
+            </div>
+            <h3 class="project-title">REST API — Coming Soon</h3>
+            <p class="project-desc">
+              A Spring Boot REST API project currently in development. Will feature
+              proper MVC architecture, JWT authentication, and a MySQL database.
+              Stay tuned on GitHub!
+            </p>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link"><i class="fab fa-github"></i> Source Code</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+    RESUME SECTION
+    Simple section to download your PDF resume.
+  ============================================= -->
+  <section id="resume" class="section">
+    <div class="container">
+      <p class="section-label" style="text-align:center">// my resume</p>
+      <h2 class="section-title" style="text-align:center">Download Resume</h2>
+      <div class="divider" style="margin: 20px auto 40px;"></div>
+
+      <div class="resume-box reveal">
+        <div class="resume-icon"><i class="fas fa-file-pdf"></i></div>
+        <h3>Ram — Developer Resume</h3>
+        <p>
+          My full resume with education, skills, projects, and achievements.
+          Last updated: 2025. Available as PDF.
+        </p>
+        <!--
+          EDIT THIS: Put your actual resume PDF file in the same folder as index.html
+          and update the href to "resume.pdf"
+        -->
+        <a href="resume.pdf" download class="btn btn-primary" style="margin: 0 auto;">
+          <i class="fas fa-download"></i> Download PDF Resume
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+    CONTACT SECTION
+    Let recruiters reach you.
+  ============================================= -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="section-label">// get in touch</p>
+      <h2 class="section-title">Contact Me</h2>
+      <div class="divider"></div>
+
+      <div class="contact-grid">
+
+        <!-- Left: Links -->
+        <div class="contact-info reveal">
+          <h3>Let's Work Together</h3>
+          <p>
+            I'm actively looking for internships and fresher job opportunities.
+            Whether you're a recruiter, a fellow developer, or just want to say
+            hello — my inbox is always open.
+          </p>
+
+          <div class="contact-links">
+            <!--
+              EDIT THIS: Replace with your actual email, GitHub, LinkedIn URLs.
+            -->
+            <a href="mailto:ram@email.com" class="contact-link">
+              <i class="fas fa-envelope"></i> ram@email.com
+            </a>
+            <a href="https://github.com/ram" target="_blank" class="contact-link">
+              <i class="fab fa-github"></i> github.com/ram
+            </a>
+            <a href="https://linkedin.com/in/ram" target="_blank" class="contact-link">
+              <i class="fab fa-linkedin"></i> linkedin.com/in/ram
+            </a>
+            <a href="https://leetcode.com/ram" target="_blank" class="contact-link">
+              <i class="fas fa-code"></i> leetcode.com/ram
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form reveal">
+          <div class="form-group">
+            <label>YOUR NAME</label>
+            <input type="text" placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label>YOUR EMAIL</label>
+            <input type="email" placeholder="john@company.com" />
+          </div>
+          <div class="form-group">
+            <label>MESSAGE</label>
+            <textarea rows="5" placeholder="Hi Ram, we'd like to offer you an internship..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="handleFormSubmit()">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+    FOOTER
+  ============================================= -->
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="https://github.com/ram" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/ram" target="_blank" class="social-link"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:ram@email.com" class="social-link"><i class="fas fa-envelope"></i></a>
+        <a href="https://leetcode.com/ram" target="_blank" class="social-link"><i class="fas fa-code"></i></a>
+      </div>
+      <p>Built with <span>♥</span> by Ram · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- =============================================
+    JAVASCRIPT
+    All the interactive magic happens here.
+    Read each section to understand what it does.
+  ============================================= -->
+  <script>
+    // =============================================
+    // 1. TYPING ANIMATION
+    // Types out different role descriptions one by one.
+    // =============================================
+    const roles = [
+      "Java Backend Developer",
+      "DSA Enthusiast",
+      "Web Developer",
+      "Problem Solver",
+      "Open to Opportunities"
+    ];
+
+    let roleIndex = 0;    // which role we're currently typing
+    let charIndex = 0;    // which character within that role
+    let isDeleting = false;  // are we deleting or typing?
+
+    function typeEffect() {
+      const typedEl = document.getElementById("typed-text");
+      const current = roles[roleIndex];
+
+      if (!isDeleting) {
+        // Add one character
+        typedEl.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+        // When full word is typed, pause then start deleting
+        if (charIndex === current.length) {
+          isDeleting = true;
+          setTimeout(typeEffect, 1500);  // pause 1.5s before deleting
+          return;
+        }
+      } else {
+        // Remove one character
+        typedEl.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+        // When fully deleted, move to next role
+        if (charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;  // loop back to 0 after last
+        }
+      }
+
+      // Speed: faster deleting, slower typing
+      setTimeout(typeEffect, isDeleting ? 60 : 100);
+    }
+
+    typeEffect();  // start the animation
+
+    // =============================================
+    // 2. SCROLL REVEAL ANIMATION
+    // Elements fade in as you scroll down the page.
+    // Uses IntersectionObserver — modern and efficient.
+    // =============================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });  // trigger when 10% of element is visible
+
+    // Observe all elements with class "reveal"
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // =============================================
+    // 3. SKILL BAR ANIMATION
+    // Progress bars fill up when skills section is scrolled into view.
+    // =============================================
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Find all fill bars inside the visible section
+          entry.target.querySelectorAll(".skill-fill").forEach(bar => {
+            const width = bar.getAttribute("data-width");
+            bar.style.width = width + "%";  // set the CSS width to trigger animation
+          });
+        }
+      });
+    }, { threshold: 0.2 });
+
+    const skillsSection = document.getElementById("skills");
+    if (skillsSection) skillObserver.observe(skillsSection);
+
+    // =============================================
+    // 4. MOBILE MENU TOGGLE
+    // Show/hide nav links when hamburger icon is clicked.
+    // =============================================
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+
+    // Close menu when a link is clicked
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+      });
+    });
+
+    // =============================================
+    // 5. CONTACT FORM HANDLER
+    // Shows an alert for now. Later you can connect
+    // to a service like Formspree or EmailJS.
+    // =============================================
+    function handleFormSubmit() {
+      alert("Thanks for reaching out! I'll reply soon. 🚀");
+    }
+
+    // =============================================
+    // 6. ACTIVE NAV LINK HIGHLIGHT
+    // Highlights the nav link of the section you're in.
+    // =============================================
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.style.color = "";  // reset
+        if (link.getAttribute("href") === "#" + current) {
+          link.style.color = "var(--accent)";  // highlight active
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
